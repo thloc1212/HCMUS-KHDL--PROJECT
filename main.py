@@ -5,10 +5,13 @@ from datetime import datetime, timedelta
 import time
 import re
 import os
+from dotenv import load_dotenv
 
 # ============= SETUP =============
 # Get API from env variable
+load_dotenv()
 API_KEY = os.getenv('YOUTUBE_API_KEY') 
+print(f"Using YouTube API Key: {API_KEY}")
 youtube = build('youtube', 'v3', developerKey=API_KEY)
 
 # ============= CONFIG =============
@@ -229,33 +232,34 @@ def scrape_youtube_videos():
     
     return VIDEOS_DATA
 
-# ============= RUN SCRAPING =============
+if __name__ == "__main__":
+    # ============= RUN SCRAPING =============
 
-print("Starting YouTube data scraping...")
-print(f"Target: {len(SEARCH_QUERIES)} queries × {MAX_RESULTS_PER_QUERY} videos = {len(SEARCH_QUERIES) * MAX_RESULTS_PER_QUERY} records")
+    print("Starting YouTube data scraping...")
+    print(f"Target: {len(SEARCH_QUERIES)} queries × {MAX_RESULTS_PER_QUERY} videos = {len(SEARCH_QUERIES) * MAX_RESULTS_PER_QUERY} records")
 
-videos_data = scrape_youtube_videos()
+    videos_data = scrape_youtube_videos()
 
-print(f"\n{'='*60}")
-print(f"Total videos collected: {len(videos_data)}")
-print(f"{'='*60}\n")
+    print(f"\n{'='*60}")
+    print(f"Total videos collected: {len(videos_data)}")
+    print(f"{'='*60}\n")
 
-# ============= SAVE TO CSV =============
+    # ============= SAVE TO CSV =============
 
-df = pd.DataFrame(videos_data)
+    df = pd.DataFrame(videos_data)
 
-# Drop duplicate videos
-df = df.drop_duplicates(subset=['video_id'], keep='first')
+    # Drop duplicate videos
+    df = df.drop_duplicates(subset=['video_id'], keep='first')
 
-print(f"After removing duplicates: {len(df)} unique videos")
+    print(f"After removing duplicates: {len(df)} unique videos")
 
-# Save to CSV
-output_filename = 'youtube_videos_data.csv'
-df.to_csv(output_filename, index=False, encoding='utf-8')
+    # Save to CSV
+    output_filename = 'youtube_videos_data.csv'
+    df.to_csv(output_filename, index=False, encoding='utf-8')
 
-print(f"\nData saved to: {output_filename}")
-print(f"\nDataset shape: {df.shape}")
-print(f"\nColumns: {list(df.columns)}")
-print(f"\nSample data:\n{df.head()}")
-print(f"\nData types:\n{df.dtypes}")
-print(f"\nMissing values:\n{df.isnull().sum()}")
+    print(f"\nData saved to: {output_filename}")
+    print(f"\nDataset shape: {df.shape}")
+    print(f"\nColumns: {list(df.columns)}")
+    print(f"\nSample data:\n{df.head()}")
+    print(f"\nData types:\n{df.dtypes}")
+    print(f"\nMissing values:\n{df.isnull().sum()}")

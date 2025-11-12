@@ -1,6 +1,7 @@
 cachetools==6.2.1
 certifi==2025.11.12
 charset-normalizer==3.4.4
+dotenv==0.9.9
 google-api-core==2.28.1
 google-api-python-client==2.187.0
 google-auth==2.43.0
@@ -16,6 +17,7 @@ pyasn1==0.6.1
 pyasn1_modules==0.4.2
 pyparsing==3.2.5
 python-dateutil==2.9.0.post0
+python-dotenv==1.2.1
 pytz==2025.2
 requests==2.32.5
 rsa==4.9.1
