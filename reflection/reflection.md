@@ -17,8 +17,8 @@
   → 
 
 Đối với quá trình phân tích của sinh viên 231272250:
-- 
-  → 
+- Dễ quá luôn á không thấy gì khó
+  → Nên làm xong sớm
 
 Đối với quá trình phân tích của sinh viên 23127386:
 - 
@@ -35,7 +35,7 @@
 - 
 
 Đối với sinh viên 231272250:
-- 
+- Học được là không nên học 5 môn 1 kì
 
 Đối với sinh viên 231272386:
 - 
